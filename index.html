@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-PT"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1266a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Bombas</title><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#238eda url(street.webp) center/100% 100% no-repeat;height:100dvh;color:white;font:900 clamp(16px,3vmin,30px) 'Arial Rounded MT Bold',Arial,sans-serif;overflow:hidden;text-align:center;--y:max(3vh,env(safe-area-inset-top));--x:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));--b:max(3vh,env(safe-area-inset-bottom));--dark:#102645}
+[hidden]{display:none!important}
+canvas,main,#veil,#rotate{position:fixed;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:crosshair}
+main,#rotate{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#12468422,transparent 58%,#07184065)}
+button,.pill,aside{color:white;background:linear-gradient(#254873,#14294e);border:clamp(2px,.4vmin,4px) solid #10203d;border-radius:100px;box-shadow:inset 0 2px #ffffff57,0 .5vmin #081630,0 .8vmin 1vmin #06173450;font:inherit;text-shadow:0 2px #071731;display:flex;align-items:center;justify-content:center;gap:.45em;padding:.35em .9em;cursor:pointer}
+button:active{transform:translateY(3px);filter:brightness(.91)}button:hover{filter:brightness(1.09)}
+svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+.round{width:clamp(44px,8.5vmin,74px);aspect-ratio:1;padding:0;font-size:clamp(22px,4vmin,35px)}
+#menu,#audio,#hud,footer{position:fixed;top:var(--y);left:var(--x)}
+#audio{left:auto;right:var(--x)}
+footer,#hud{right:var(--x);display:flex;align-items:center;justify-content:space-between}
+footer{top:auto;bottom:var(--b);font-size:clamp(13px,2.4vmin,22px);text-shadow:0 2px 3px #102444}
+.pill{cursor:default;padding:.52em .95em}#logo{width:min(70vw,85vh,850px);height:46vh;object-fit:contain;filter:drop-shadow(0 1.1vh .5vh #13376666);margin-bottom:3vh}
+.green{background:linear-gradient(#b3fa46,#76df18 50%,#51c610 51%,#69d318);font-size:clamp(26px,5.6vh,56px);font-weight:1000;letter-spacing:.02em;min-width:6.3em;padding:.28em .9em;border:.55vmin solid #122640;text-shadow:0 .065em #205318;-webkit-text-stroke:.035em #255314;box-shadow:inset 0 .45vmin #ecff97,0 .65vmin #248407,0 1.15vmin #102440,0 1.5vmin 1vmin #08163066}
+.green svg{width:.8em;filter:drop-shadow(0 2px 0 #205318)}
+#select{margin-top:4vh;min-width:9em;min-height:42px}
+#hud{pointer-events:none;display:grid;grid-template-columns:1fr auto 1fr}
+#hud>*{width:max-content}#hud>div:last-child{justify-self:end;display:flex;gap:1vw;align-items:center}#pause{pointer-events:auto}
+#hearts{gap:.15em;padding:.5em}#hearts i{width:1.24em;aspect-ratio:1;background:linear-gradient(to right,#ff4157 var(--hp),#67738b var(--hp));clip-path:polygon(50% 95%,5% 50%,0 28%,10% 12%,30% 6%,50% 19%,70% 6%,90% 12%,100% 28%,95% 50%);border-radius:40%}
+#veil,#rotate{background:#07183099;backdrop-filter:blur(5px);z-index:5}
+aside{position:absolute;left:0;top:0;height:100%;width:min(100%,430px);border-radius:0 28px 28px 0;flex-direction:column;justify-content:flex-start;padding:var(--y) 22px var(--b) max(22px,env(safe-area-inset-left));font-size:19px}
+nav,.row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px}nav button{font-size:16px;flex:1;padding:12px 4px}nav button.active{color:#ffdc50}
+#list{overflow:auto;width:100%;flex:1;touch-action:pan-y;padding:6px;overscroll-behavior:contain}
+#list button{width:100%;margin-bottom:12px;font-size:18px;padding:12px}#list .row{padding:14px 0;border-bottom:1px solid #ffffff30}small{font-size:.77em;color:#bbdaf8}strong{color:#ffda4c}input{width:100%;font:inherit;border-radius:12px;padding:8px}
+#result{background:#0b28537a;backdrop-filter:blur(4px);text-shadow:0 3px 3px #102444;gap:3vh}
+h1{font-size:9vmin;margin:0;color:#ffdf49;-webkit-text-stroke:.04em #112747;text-shadow:0 .07em #122644}
+#home{margin-top:2vh}#rotate{display:none}
+@media(orientation:portrait) and (max-width:600px){#rotate{display:flex;z-index:10;background:#113357eb;gap:20px}#rotate svg{font-size:60px}}
+@media(orientation:portrait){body{background-size:150% 100%}#logo{height:auto;width:90vw}}
+@media(max-width:740px){#hud{font-size:14px}#hearts i{width:1.05em}}
+#sad{font-size:14vmin;line-height:1}#result{gap:2.4vmin}h1{font-size:min(8vmin,8vw)}#again,#start{font-size:min(5.6vmin,8vw)}#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}#confetti i{position:absolute;top:-25px;animation:fall 2.4s ease-in both}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(710deg) rotateY(550deg)}}@media(prefers-reduced-motion:reduce){#confetti{display:none}}
+.speed{display:inline-flex;position:relative;align-items:center;color:#ffdf54;font-size:clamp(14px,2.7vmin,22px);cursor:pointer}
+.speed select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;background:linear-gradient(#264973,#132848);border:2px solid #0b1c39;border-radius:99px;box-shadow:inset 0 2px #ffffff42,0 3px #081630;cursor:pointer;padding:0 2em 0 1em;height:clamp(44px,8vmin,62px);text-align:center;text-align-last:center}
+.speed option{color:#102645;background:white}
+.speed:after{content:"";position:absolute;right:.85em;border:.33em solid transparent;border-top-color:currentColor;top:47%;pointer-events:none}
+#title .speed{position:absolute;top:var(--y);left:50%;transform:translateX(-50%)}
+#title{padding-top:9vh}
+#logo{height:39vh}
+#middle{display:flex;align-items:center;gap:.45em}
+#middle .speed{pointer-events:auto;font-size:.85em}
+#result .speed{margin-bottom:1vh}
+@media(max-height:440px){#result{gap:1.5vh}#result .speed{margin:0}#title{padding-top:13vh}#logo{height:34vh}}
+@media(max-width:740px){#middle{gap:3px}#middle .speed{font-size:12px}#middle select{padding-left:.6em;padding-right:1.6em}#middle .speed:after{right:.55em}#level,#score{padding:.5em}}
+#start,#again,#home{min-height:44px}
+@media(max-width:575px),(orientation:portrait) and (max-width:1100px){#middle{flex-direction:column}#hud{align-items:start}}
+</style></head>
+<body>
+<canvas></canvas>
+<main id="title">
+<button class="round" id="menu" aria-label="Menu"></button><button class="round" id="audio" aria-label="Som"></button>
+<label class="speed"><select id="titleSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label><img id="logo" src="logo.webp" alt="Bombas">
+<button class="green" id="start"></button><button id="select"></button>
+<footer><span class="pill" id="best"></span><span>v1.3.1</span></footer>
+</main>
+<div id="hud" hidden><div class="pill" id="hearts"></div><div id="middle"><div class="pill" id="level"></div><label class="speed"><select id="gameSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label></div><div><span class="pill" id="score"></span><button class="round" id="pause" aria-label="Pausa"></button></div></div>
+<main id="result" hidden><label class="speed"><select id="resultSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label><span id="round"></span><span id="sad" role="img" aria-label="Cara triste" hidden>😞</span><h1></h1><div id="points"></div><button class="green" id="again"></button><button id="home">Menu principal</button></main>
+<div id="confetti" aria-hidden="true"></div><div id="veil" hidden><aside><div class="row"><b>BOMBAS</b><button class="round" id="close" aria-label="Fechar">×</button></div><nav><button>Níveis</button><button>Histórico</button><button>Como jogar</button></nav><div id="list"></div><small id="status">A preparar o jogo offline…</small></aside></div>
+<div id="rotate"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v10h15V7z" fill-rule="evenodd"/></svg>Roda o iPhone na horizontal<br>para jogar Bombas</div>
+<script src="game.js"></script></body></html>
