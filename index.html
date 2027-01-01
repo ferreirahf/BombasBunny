@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-PT"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#1266a4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Bombas</title><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="theme-color" content="#1266a4"><meta name="apple-mobile-web-app-title" content="BombasBunny"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BombasBunny</title><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{margin:0;background:#238eda url(street.webp) center/100% 100% no-repeat;height:100dvh;color:white;font:900 clamp(16px,3vmin,30px) 'Arial Rounded MT Bold',Arial,sans-serif;overflow:hidden;text-align:center;--y:max(3vh,env(safe-area-inset-top));--x:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));--b:max(3vh,env(safe-area-inset-bottom));--dark:#102645}
@@ -41,11 +41,11 @@ h1{font-size:9vmin;margin:0;color:#ffdf49;-webkit-text-stroke:.04em #112747;text
 .speed:after{content:"";position:absolute;right:.85em;border:.33em solid transparent;border-top-color:currentColor;top:47%;pointer-events:none}
 #title .speed{position:absolute;top:var(--y);left:50%;transform:translateX(-50%)}
 #title{padding-top:9vh}
-#logo{height:39vh}
+#logo{height:44vh}
 #middle{display:flex;align-items:center;gap:.45em}
 #middle .speed{pointer-events:auto;font-size:.85em}
 #result .speed{margin-bottom:1vh}
-@media(max-height:440px){#result{gap:1.5vh}#result .speed{margin:0}#title{padding-top:13vh}#logo{height:34vh}}
+@media(max-height:440px){#result{gap:1.5vh}#result .speed{margin:0}#title{padding-top:13vh}#logo{height:40vh;margin-bottom:2vh}#select{margin-top:3vh}}
 @media(max-width:740px){#middle{gap:3px}#middle .speed{font-size:12px}#middle select{padding-left:.6em;padding-right:1.6em}#middle .speed:after{right:.55em}#level,#score{padding:.5em}}
 #start,#again,#home{min-height:44px}
 @media(max-width:575px),(orientation:portrait) and (max-width:1100px){#middle{flex-direction:column}#hud{align-items:start}}
@@ -54,12 +54,12 @@ h1{font-size:9vmin;margin:0;color:#ffdf49;-webkit-text-stroke:.04em #112747;text
 <canvas></canvas>
 <main id="title">
 <button class="round" id="menu" aria-label="Menu"></button><button class="round" id="audio" aria-label="Som"></button>
-<label class="speed"><select id="titleSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label><img id="logo" src="logo.webp" alt="Bombas">
+<label class="speed"><select id="titleSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label><img id="logo" src="logo.webp" alt="BombasBunny">
 <button class="green" id="start"></button><button id="select"></button>
-<footer><span class="pill" id="best"></span><span>v1.3.1</span></footer>
+<footer><span class="pill" id="best"></span><span>v1.3.2</span></footer>
 </main>
 <div id="hud" hidden><div class="pill" id="hearts"></div><div id="middle"><div class="pill" id="level"></div><label class="speed"><select id="gameSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label></div><div><span class="pill" id="score"></span><button class="round" id="pause" aria-label="Pausa"></button></div></div>
 <main id="result" hidden><label class="speed"><select id="resultSpeed" aria-label="Dificuldade"><option value="1">Fácil · 1×</option><option value="1.5" selected>Avançado · 1,5×</option><option value="2">Especialista · 2×</option></select></label><span id="round"></span><span id="sad" role="img" aria-label="Cara triste" hidden>😞</span><h1></h1><div id="points"></div><button class="green" id="again"></button><button id="home">Menu principal</button></main>
-<div id="confetti" aria-hidden="true"></div><div id="veil" hidden><aside><div class="row"><b>BOMBAS</b><button class="round" id="close" aria-label="Fechar">×</button></div><nav><button>Níveis</button><button>Histórico</button><button>Como jogar</button></nav><div id="list"></div><small id="status">A preparar o jogo offline…</small></aside></div>
-<div id="rotate"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v10h15V7z" fill-rule="evenodd"/></svg>Roda o iPhone na horizontal<br>para jogar Bombas</div>
+<div id="confetti" aria-hidden="true"></div><div id="veil" hidden><aside><div class="row"><b>BOMBASBUNNY</b><button class="round" id="close" aria-label="Fechar">×</button></div><nav><button>Níveis</button><button>Histórico</button><button>Como jogar</button></nav><div id="list"></div><small id="status">A preparar o jogo offline…</small></aside></div>
+<div id="rotate"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v10h15V7z" fill-rule="evenodd"/></svg>Roda o iPhone na horizontal<br>para jogar BombasBunny</div>
 <script src="game.js"></script></body></html>

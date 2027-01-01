@@ -1,6 +1,6 @@
-# Bombas 1.3.1 • Development handover
+# BombasBunny 1.3.2 • Development handover
 
-Version 1.3.1 is a maintenance release built on 1.3.0 (commit 51bf2f7048e26a6fe5a9270460433c3b3a8c46d5). It keeps the pause button on screen on an iPad held upright, enlarges the end-screen buttons, repairs damaged saves at launch and holds updates until the main menu. The user wants to build on this version. No new feature has been requested yet. Keep all player-facing text in European Portuguese (pt-PT).
+Version 1.3.1 is a maintenance release built on 1.3.0 (commit 51bf2f7048e26a6fe5a9270460433c3b3a8c46d5). It keeps the pause button on screen on an iPad held upright, enlarges the end-screen buttons, repairs damaged saves at launch and holds updates until the main menu. Version 1.3.2 renames the game from Bombas to BombasBunny for players. The localStorage key and the cache prefix keep the old name on purpose, so progress and updates carry over. The user wants to build on this version. No new feature has been requested yet. Keep all player-facing text in European Portuguese (pt-PT).
 
 ## Start here
 
@@ -19,6 +19,7 @@ Open http://localhost:8000/ in a browser. Use localhost or HTTPS for the service
 - index.html contains the game screens, CSS, touch controls, HUD and landscape prompt.
 - game.js handles simulation, canvas rendering, audio, local saves, level selection, history and service worker registration. The bunnies and mother are drawn in code. The shot and splash use Web Audio.
 - sw.js manages offline caching. app.webmanifest defines installation settings. Keep the poop icon and both PNG sizes.
+- originals/logo-bombasbunny.png is the source of logo.webp, and originals/logo.png is the older artwork without BUNNY. The pink lettering uses Lilita One (SIL Open Font License), drawn into the image, so no font file ships.
 - originals/ holds full-resolution artwork and WAV sources for future editing. Players only download the optimized files in the root.
 - test.cjs runs deterministic Node simulations with mocked browser APIs. It checks gameplay, saves, speed changes, sound routing and cache file presence. It does not test browser rendering or actual offline installation.
 

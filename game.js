@@ -321,5 +321,5 @@ if('serviceWorker' in navigator){
  };
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
  registration=r;update();return navigator.serviceWorker.ready;
- }).then(()=>{if(storage)id('status').textContent='Disponível offline · v1.3.1'}).catch(()=>id('status').textContent='Modo offline indisponível');
+ }).then(()=>{if(storage)id('status').textContent='Disponível offline · v1.3.2'}).catch(()=>id('status').textContent='Modo offline indisponível');
 }else id('status').textContent='Modo offline indisponível';

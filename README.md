@@ -1,4 +1,4 @@
-# Bombas v1.3.1
+# BombasBunny v1.3.2
 
 The game runs from the root of this repository, for example with GitHub Pages (Settings, Pages, Deploy from a branch, main, / (root)). Any HTTPS static host works. No build or external dependencies. For local development run python3 -m http.server 8000 and open http://localhost:8000. Run node test.cjs for simulated gameplay checks.
 
